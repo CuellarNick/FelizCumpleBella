@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Feliz Cumpleaños, Bella ❤️</title>
+<meta name="description" content="Un regalo hecho con amor." />
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+
+<!-- ===== Google Fonts ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================================================================
+       CURSOR: rastro de brillo que sigue al mouse (solo escritorio)
+  ==================================================================== -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ===================================================================
+       TRANSICIÓN DE "PAPEL" entre secciones
+  ==================================================================== -->
+  <div id="transition-overlay" aria-hidden="true">
+    <div class="paper-leaf paper-leaf-1"></div>
+    <div class="paper-leaf paper-leaf-2"></div>
+  </div>
+
+  <!-- ===================================================================
+       BOTÓN DE MÚSICA (flotante, visible desde la pantalla 2 en adelante)
+  ==================================================================== -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="music/music.mp3" type="audio/mpeg" />
+  </audio>
+  <button id="music-toggle" class="music-toggle" hidden type="button">
+    <span id="music-icon">🎵</span>
+    <span id="music-label">Reproducir música</span>
+  </button>
+
+  <main id="app">
+
+    <!-- =================================================================
+         PANTALLA 1 · CLAVE DE ACCESO
+    ================================================================== -->
+    <section id="screen-password" class="screen is-active" data-screen="password">
+      <canvas class="bg-canvas" id="canvas-password"></canvas>
+      <div class="password-card">
+        <p class="eyebrow">Un regalo para ti</p>
+        <h1 class="password-title">Digita la clave</h1>
+        <div class="password-hint">
+          <span class="password-hint-label">Pista</span>
+          <p>¿Cuál fue la primera película que vimos juntos en cine a solas?</p>
+        </div>
+        <form id="password-form" autocomplete="off">
+          <input
+            type="text"
+            id="password-input"
+            name="clave"
+            placeholder="Escribe tu respuesta…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit" class="btn-elegant">Entrar</button>
+        </form>
+        <p class="password-error" id="password-error">Ups... intenta nuevamente ❤️</p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PANTALLA 2 · GALERÍA DE RECUERDOS
+    ================================================================== -->
+    <section id="screen-birthday" class="screen" data-screen="birthday">
+      <canvas class="bg-canvas" id="canvas-birthday"></canvas>
+
+      <div class="birthday-hero">
+        <h1 class="hero-title">Feliz cumpleaños mi Bella <span class="hero-heart">❤️</span></h1>
+        <p class="hero-subtitle">Cada recuerdo contigo es el regalo más bonito de mi vida.</p>
+      </div>
+
+      <p class="gallery-instructions">Toca cada fotografía para descubrir su mensaje</p>
+      <div class="gallery-counter" id="gallery-counter">0 de 19 recuerdos descubiertos</div>
+
+      <div class="gallery-garland" id="gallery-garland"><!-- generado por JS --></div>
+
+      <button class="btn-elegant seguimos-btn" id="btn-seguimos" type="button">¿Seguimos?</button>
+    </section>
+
+    <!-- =================================================================
+         PANTALLA 3 · LA CARTA
+    ================================================================== -->
+    <section id="screen-letter" class="screen" data-screen="letter">
+      <canvas class="bg-canvas" id="canvas-letter"></canvas>
+      <div class="letter-wrap">
+        <div class="scroll-rod scroll-rod-top" aria-hidden="true"></div>
+        <div class="scroll-paper">
+          <div class="letter-text" id="letter-text"></div>
+          <span class="typewriter-cursor" id="typewriter-cursor">|</span>
+        </div>
+        <div class="scroll-rod scroll-rod-bottom" aria-hidden="true"></div>
+
+        <button class="heart-reveal-btn" id="heart-reveal-btn" type="button" hidden>
+          ❤️ Clic aquí ❤️
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PANTALLA 4 · FINAL
+    ================================================================== -->
+    <section id="screen-final" class="screen" data-screen="final">
+      <canvas class="bg-canvas" id="canvas-final"></canvas>
+      <div class="final-content">
+        <button class="press-btn" id="press-btn" type="button">
+          <span>Presióname ❤️</span>
+        </button>
+        <div class="final-message" id="final-message" hidden>
+          <p>Feliz cumpleaños mi amor, te amo un montón, espero que sigamos compartiendo más cumpleaños juntos, y hacerte tan feliz como todos estos recuerdos que tenemos tú y yo.</p>
+          <p>Eres el amor de mi vida y siempre voy a estar feliz de poder festejar este día contigo.</p>
+          <p class="final-signature">Te amo un millón de 8s volteados. ♾️❤️</p>
+        </div>
+      </div>
+      <div class="fx-layer" id="fx-layer-final" aria-hidden="true"></div>
+    </section>
+
+  </main>
+
+  <!-- Contenedor donde se generan los efectos flotantes (corazones, brillos, confeti) -->
+  <div id="fx-root" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
